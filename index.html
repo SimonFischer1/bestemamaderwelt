@@ -238,7 +238,7 @@
             border: 2px solid #ff69b4;
             max-height: 400px;
             overflow: hidden;
-            animation: fadeInScroll 1s ease-out 0.3s both;
+            animation: fadeInScroll 10s ease-out 0.3s both;
         }
 
         @keyframes fadeInScroll {
@@ -283,7 +283,7 @@
             line-height: 1.8;
             text-align: center;
             font-style: italic;
-            animation: scrollUp 25s linear infinite;
+            animation: scrollUp 40s linear infinite;
             padding: 20px 0;
         }
 
@@ -554,7 +554,7 @@
     <!-- Screen 1: Password Input -->
     <div class="screen" id="passwordScreen">
         <div class="password-container">
-            <h1>💕 Sonderangebot für deine Mama 💕</h1>
+            <h1>💕 Sonderangebot für die BESTE Mama der Welt 💕</h1>
             <p>Gib einen Namen ein, um das Geschenk freizuschalten:</p>
             <input 
                 type="text" 
@@ -587,13 +587,13 @@
             <div class="scroll-container">
                 <div class="scroll-top"></div>
                 <div class="scroll-text" id="scrollText">
-                    Du bist die beste Mama der Welt! ❤️ Ich liebe dich von ganzem Herzen! Du hast mir alles gegeben, was ich brauchte und noch so viel mehr. Du bist mein Vorbild, meine Stütze, meine beste Freundin. Danke für deine endlose Liebe, deine Geduld und deine Unterstützung. Du machst mich zu dem Menschen, der ich bin. Deine Opfer, deine Tränen der Freude, deine stolzen Momente - ich sehe alles und bin dir so dankbar. Du bist nicht nur meine Mama, du bist mein Herz. Ich liebe dich mehr als Worte es je ausdrücken könnten. Frohen Valentinstag, meine wunderbare Mama! 💕✨💗
+                    Du bist die beste Mama der Welt! ❤️ Ich liebe dich von ganzem Herzen! Du hast mir alles gegeben, was ich brauchte und noch so viel mehr. Du bist mein Vorbild, meine Stütze, der Beste Mensch!. Danke für deine endlose Liebe, deine Geduld und deine Unterstützung. Du machst mich zu dem Menschen, der ich bin. Deine Opfer, deine Tränen der Freude, deine stolzen Momente - ich sehe alles und bin dir so dankbar. Du bist nicht nur meine Mama, du bist mein Herz. Ich liebe dich mehr als Worte es je ausdrücken könnten. Frohen Valentinstag, meine wunderbare Mama! 💕✨💗
                 </div>
             </div>
 
             <!-- Thanks Button -->
             <div class="button-container">
-                <button class="thanks-btn" onclick="openMirror()">Danke für alles ❤️</button>
+                <button class="thanks-btn" onclick="openMirror()">Danke für alles! Dein Simon ❤️</button>
             </div>
         </div>
     </div>
@@ -608,7 +608,7 @@
                 DU bist der beste Mensch auf dieser Welt!<br>
                 Du verdienst alles Glück dieser Erde!<br>
                 Deine Liebe ist unbezahlbar!<br>
-                Ich bin stolz, deine Tochter/dein Sohn zu sein!
+                Ich bin stolz, dein Sohn zu sein!
             </div>
             <div class="mirror-emoji">💕</div>
             <button class="close-mirror" onclick="closeMirror()">Schließen</button>
@@ -616,11 +616,11 @@
     </div>
 
     <!-- Footer -->
-    <div class="footer">made with love simon ❤️</div>
+    <div class="footer">made with love Simon ❤️</div>
 
     <script>
         // Password validation
-        const validPasswords = ['alexandra', 'sandra', 'mama'];
+        const validPasswords = ['Alexandra', 'Sandra', 'Mama'];
 
         function checkPassword() {
             const input = document.getElementById('passwordInput').value.toLowerCase().trim();
