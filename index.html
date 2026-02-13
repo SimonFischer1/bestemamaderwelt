@@ -29,25 +29,30 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Rotating background text */
-        .background-text {
+        /* Multiple rotating background texts */
+        .background-texts {
             position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 120px;
-            font-weight: bold;
-            color: rgba(255, 255, 255, 0.1);
-            white-space: nowrap;
-            animation: rotate 30s linear infinite;
-            z-index: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
-            text-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+            z-index: 0;
+        }
+
+        .background-text {
+            position: absolute;
+            font-size: 80px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.08);
+            white-space: nowrap;
+            animation: rotate 40s linear infinite;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
         }
 
         @keyframes rotate {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         /* Screen 1: Password Input */
@@ -56,6 +61,7 @@
             width: 100%;
             height: 100%;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             opacity: 1;
@@ -114,6 +120,10 @@
             transition: all 0.3s ease;
             font-family: 'Arial', sans-serif;
             letter-spacing: 2px;
+        }
+
+        .password-input::placeholder {
+            color: #bbb;
         }
 
         .password-input:focus {
@@ -273,7 +283,7 @@
             line-height: 1.8;
             text-align: center;
             font-style: italic;
-            animation: scrollUp 15s linear infinite;
+            animation: scrollUp 25s linear infinite;
             padding: 20px 0;
         }
 
@@ -480,6 +490,17 @@
             }
         }
 
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            z-index: 5;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .password-container {
@@ -514,14 +535,18 @@
             }
 
             .background-text {
-                font-size: 60px;
+                font-size: 50px;
+            }
+
+            .footer {
+                font-size: 12px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Background text -->
-    <div class="background-text">💗 Beste Mama der Welt 💗</div>
+    <!-- Multiple rotating background texts -->
+    <div class="background-texts" id="backgroundTexts"></div>
 
     <!-- Floating hearts -->
     <div class="floating-hearts" id="floatingHearts"></div>
@@ -535,7 +560,7 @@
                 type="text" 
                 class="password-input" 
                 id="passwordInput" 
-                placeholder="Alexandra / Sandra / Mama..."
+                placeholder="Name eingeben..."
                 autocomplete="off"
             >
             <button class="submit-btn" onclick="checkPassword()">Geschenk öffnen 🎁</button>
@@ -589,6 +614,9 @@
             <button class="close-mirror" onclick="closeMirror()">Schließen</button>
         </div>
     </div>
+
+    <!-- Footer -->
+    <div class="footer">made with love simon ❤️</div>
 
     <script>
         // Password validation
@@ -657,9 +685,42 @@
             }
         }
 
-        // Focus input on page load
+        // Create multiple rotating background texts
+        function createBackgroundTexts() {
+            const container = document.getElementById('backgroundTexts');
+            const text = 'Beste Mama der Welt 💗';
+            const positions = [
+                { top: '10%', left: '10%', delay: 0 },
+                { top: '20%', right: '15%', delay: 5 },
+                { top: '40%', left: '5%', delay: 10 },
+                { top: '60%', right: '10%', delay: 3 },
+                { top: '75%', left: '20%', delay: 8 },
+                { top: '15%', right: '30%', delay: 2 },
+                { top: '50%', left: '35%', delay: 7 },
+                { top: '80%', right: '25%', delay: 1 },
+                { top: '35%', right: '5%', delay: 6 },
+                { top: '65%', left: '40%', delay: 4 }
+            ];
+
+            positions.forEach((pos, index) => {
+                const textElement = document.createElement('div');
+                textElement.className = 'background-text';
+                textElement.textContent = text;
+                
+                if (pos.top) textElement.style.top = pos.top;
+                if (pos.left) textElement.style.left = pos.left;
+                if (pos.right) textElement.style.right = pos.right;
+                
+                textElement.style.animationDelay = pos.delay + 's';
+                
+                container.appendChild(textElement);
+            });
+        }
+
+        // Focus input on page load and create background texts
         window.addEventListener('load', () => {
             document.getElementById('passwordInput').focus();
+            createBackgroundTexts();
         });
     </script>
 </body>
