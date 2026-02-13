@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beste Mama der Welt ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 25%, #ff6b9d 50%, #c71585 75%, #ff1493 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Rotating background text */
+        .background-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+            animation: rotate 30s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Screen 1: Password Input */
+        .screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+            z-index: 10;
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .password-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff1493;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5) rotateZ(-5deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotateZ(0deg);
+                opacity: 1;
+            }
+        }
+
+        .password-container h1 {
+            color: #c71585;
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(199, 21, 133, 0.2);
+        }
+
+        .password-container p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 18px;
+            border: 2px solid #ff69b4;
+            border-radius: 15px;
+            outline: none;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .password-input:focus {
+            border-color: #c71585;
+            box-shadow: 0 0 20px rgba(199, 21, 133, 0.3);
+            transform: scale(1.05);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .error-msg {
+            color: #ff0000;
+            font-size: 14px;
+            margin-top: 15px;
+            opacity: 0;
+            animation: shake 0.5s;
+        }
+
+        .error-msg.show {
+            opacity: 1;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Screen 2: Main Content with Heart */
+        .main-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Animated Heart */
+        .heart-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin-bottom: 40px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        .heart {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .heart svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 25px rgba(255, 20, 147, 0.6));
+        }
+
+        @keyframes heartBeat {
+            0% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.15);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.08);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Scroll Text Container */
+        .scroll-container {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            margin: 30px auto;
+            border: 2px solid #ff69b4;
+            max-height: 400px;
+            overflow: hidden;
+            animation: fadeInScroll 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInScroll {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Paper roll effect - top decoration */
+        .scroll-top {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 30px;
+            background: linear-gradient(90deg, #daa520, #ffd700, #daa520);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(218, 165, 32, 0.4);
+            z-index: 10;
+        }
+
+        .scroll-top::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #8b6914, #b8860b, #8b6914);
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 4px;
+        }
+
+        .scroll-text {
+            color: #c71585;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+            animation: scrollUp 15s linear infinite;
+            padding: 20px 0;
+        }
+
+        @keyframes scrollUp {
+            0% {
+                transform: translateY(100%);
+            }
+            100% {
+                transform: translateY(-200%);
+            }
+        }
+
+        /* Button Container */
+        .button-container {
+            margin-top: 40px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .thanks-btn {
+            padding: 18px 40px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.4);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thanks-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .thanks-btn:hover::before {
+            left: 100%;
+        }
+
+        .thanks-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(255, 20, 147, 0.6);
+        }
+
+        .thanks-btn:active {
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Mirror/Reflection Screen */
+        .mirror-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .mirror-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mirror-container {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe4e1 100%);
+            padding: 50px 60px;
+            border-radius: 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            border: 5px solid #daa520;
+            animation: mirrorPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        @keyframes mirrorPop {
+            0% {
+                transform: scale(0.3) rotateY(90deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotateY(0deg);
+                opacity: 1;
+            }
+        }
+
+        .mirror-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 5px solid #daa520;
+            border-radius: 40px;
+            pointer-events: none;
+            box-shadow: inset 0 0 30px rgba(218, 165, 32, 0.3);
+        }
+
+        .mirror-container h2 {
+            color: #c71585;
+            font-size: 42px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(199, 21, 133, 0.2);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 2px 2px 4px rgba(199, 21, 133, 0.2), 0 0 20px rgba(255, 20, 147, 0);
+            }
+            50% {
+                text-shadow: 2px 2px 4px rgba(199, 21, 133, 0.2), 0 0 30px rgba(255, 20, 147, 0.6);
+            }
+        }
+
+        .mirror-text {
+            color: #666;
+            font-size: 20px;
+            line-height: 2;
+            margin: 30px 0;
+            font-weight: 300;
+        }
+
+        .mirror-emoji {
+            font-size: 60px;
+            margin: 30px 0;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .close-mirror {
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .close-mirror:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.6;
+            animation: float 6s ease-in infinite;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 0.6;
+                transform: translateY(100vh) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotateZ(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .password-container {
+                padding: 40px 30px;
+            }
+
+            .password-container h1 {
+                font-size: 28px;
+            }
+
+            .heart-container {
+                width: 200px;
+                height: 200px;
+                margin-bottom: 20px;
+            }
+
+            .scroll-container {
+                width: 95%;
+                padding: 30px 20px;
+            }
+
+            .scroll-text {
+                font-size: 16px;
+            }
+
+            .mirror-container {
+                padding: 40px 30px;
+            }
+
+            .mirror-container h2 {
+                font-size: 32px;
+            }
+
+            .background-text {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background text -->
+    <div class="background-text">💗 Beste Mama der Welt 💗</div>
+
+    <!-- Floating hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Screen 1: Password Input -->
+    <div class="screen" id="passwordScreen">
+        <div class="password-container">
+            <h1>💕 Sonderangebot für deine Mama 💕</h1>
+            <p>Gib einen Namen ein, um das Geschenk freizuschalten:</p>
+            <input 
+                type="text" 
+                class="password-input" 
+                id="passwordInput" 
+                placeholder="Alexandra / Sandra / Mama..."
+                autocomplete="off"
+            >
+            <button class="submit-btn" onclick="checkPassword()">Geschenk öffnen 🎁</button>
+            <div class="error-msg" id="errorMsg"></div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Main Content -->
+    <div class="screen hidden" id="mainScreen">
+        <div class="main-content">
+            <!-- Heart -->
+            <div class="heart-container">
+                <div class="heart">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50,85 C25,70 5,55 5,40 C5,25 15,15 25,15 C35,15 45,25 50,35 C55,25 65,15 75,15 C85,15 95,25 95,40 C95,55 75,70 50,85 Z" 
+                              fill="#ff1493" 
+                              stroke="#c71585" 
+                              stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Scroll Text -->
+            <div class="scroll-container">
+                <div class="scroll-top"></div>
+                <div class="scroll-text" id="scrollText">
+                    Du bist die beste Mama der Welt! ❤️ Ich liebe dich von ganzem Herzen! Du hast mir alles gegeben, was ich brauchte und noch so viel mehr. Du bist mein Vorbild, meine Stütze, meine beste Freundin. Danke für deine endlose Liebe, deine Geduld und deine Unterstützung. Du machst mich zu dem Menschen, der ich bin. Deine Opfer, deine Tränen der Freude, deine stolzen Momente - ich sehe alles und bin dir so dankbar. Du bist nicht nur meine Mama, du bist mein Herz. Ich liebe dich mehr als Worte es je ausdrücken könnten. Frohen Valentinstag, meine wunderbare Mama! 💕✨💗
+                </div>
+            </div>
+
+            <!-- Thanks Button -->
+            <div class="button-container">
+                <button class="thanks-btn" onclick="openMirror()">Danke für alles ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mirror Screen -->
+    <div class="mirror-screen" id="mirrorScreen">
+        <div class="mirror-container">
+            <div class="mirror-frame"></div>
+            <h2>Bester Mensch der Welt! ✨</h2>
+            <div class="mirror-emoji">👑</div>
+            <div class="mirror-text">
+                DU bist der beste Mensch auf dieser Welt!<br>
+                Du verdienst alles Glück dieser Erde!<br>
+                Deine Liebe ist unbezahlbar!<br>
+                Ich bin stolz, deine Tochter/dein Sohn zu sein!
+            </div>
+            <div class="mirror-emoji">💕</div>
+            <button class="close-mirror" onclick="closeMirror()">Schließen</button>
+        </div>
+    </div>
+
+    <script>
+        // Password validation
+        const validPasswords = ['alexandra', 'sandra', 'mama'];
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value.toLowerCase().trim();
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (validPasswords.includes(input)) {
+                // Correct password
+                errorMsg.classList.remove('show');
+                document.getElementById('passwordScreen').classList.add('hidden');
+                document.getElementById('mainScreen').classList.remove('hidden');
+                createFloatingHearts();
+            } else {
+                // Wrong password
+                errorMsg.textContent = '❌ Das ist nicht richtig! Versuche es nochmal mit: Alexandra, Sandra oder Mama';
+                errorMsg.classList.add('show');
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Open mirror screen
+        function openMirror() {
+            document.getElementById('mirrorScreen').classList.add('active');
+        }
+
+        // Close mirror screen
+        function closeMirror() {
+            document.getElementById('mirrorScreen').classList.remove('active');
+        }
+
+        // Close mirror on background click
+        document.getElementById('mirrorScreen').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMirror();
+            }
+        });
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['❤️', '💕', '💗', '💖', '💝'];
+
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(heart);
+
+                    // Remove element after animation
+                    setTimeout(() => heart.remove(), 8000);
+                }, i * 200);
+            }
+        }
+
+        // Focus input on page load
+        window.addEventListener('load', () => {
+            document.getElementById('passwordInput').focus();
+        });
+    </script>
+</body>
+</html>
